@@ -111,7 +111,10 @@ public class fliperama {
         novo.apelido = lerTexto("Apelido");
         novo.partidas = 0;
         jogadores.add(novo);
-        System.out.println("Jogador " + novo.apelido + " cadastrado.");
+        System.out.println("Jogador " + novo.apelido + " cadastrado."); {
+
+}
+
     }
 
     static void listar(ArrayList<Jogador> jogadores) {
