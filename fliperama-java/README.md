@@ -31,3 +31,5 @@ Em Java, o ArrayList aumenta de tamanho automaticamente quando adicionamos jogad
 | 1. Estrutura, compilacao e Git | A | Fliperama.java, classe principal e metodo main (l. 15 e 206) |
 | 2. Cadastro: fichas e lista | A | Fliperama.java, classe Jogador e metodo cadastrar (l. 10 e 91) |
 | 3. Jogos e partidas | A | Fliperama.java, metodos jogarAdivinha e
+
+Usei IA, para indentificar as linhas no codigo para o readme.
