@@ -2,7 +2,9 @@ prog-c/*
 !prog-c/*.c
 fliperama-c/*
 !fliperama-c/*.c
+!fliperama-c/*.md
 prog-cpp/*
 !prog-cpp/*.cpp
+!prog-cpp/*.md
 fliperama-cpp/fliperama
 *.class
