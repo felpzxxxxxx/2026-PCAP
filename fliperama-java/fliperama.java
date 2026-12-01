@@ -6,6 +6,9 @@
  * 
  */
 
+import java.io.File;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
@@ -17,6 +20,7 @@ class Jogador {
 
 public class fliperama {
     static final String DONO = "FELIPE";
+    static final String ARQUIVO = "jogadores.csv";
     static Scanner teclado = new Scanner(System.in);
     static Random sorteio = new Random();
 
@@ -66,6 +70,38 @@ public class fliperama {
             }
         }
         return -1;
+    }
+
+    static void salvar(ArrayList<Jogador> jogadores)  throws IOException {
+        PrintWriter arquivo = new PrintWriter(ARQUIVO);
+        Jogador j;
+        int i, qtd = jogadores.size();
+
+        for (i = 0; i < qtd; i++) {
+            j = jogadores.get(i);
+            arquivo.println(j.apelido + "," + j.partidas);
+        }
+        arquivo.close();
+    }
+
+    static void carregar(ArrayList<Jogador> jogadores) throws IOException {
+        File arquivo = new File(ARQUIVO);
+        Scanner leitor;
+        String[] partes;
+        Jogador j;
+
+        if (!arquivo.exists()) {
+            return;
+        }
+        leitor = new Scanner(arquivo);
+        while (leitor.hasNextLine()) {
+            partes = leitor.nextLine().split(",");
+            j = new Jogador();
+            j.apelido = partes[0];
+            j.partidas = Integer.parseInt(partes[1]);
+            jogadores.add(j);
+        }
+        leitor.close();
     }
 
     static void cadastrar(ArrayList<Jogador> jogadores) {
@@ -156,7 +192,7 @@ public class fliperama {
         String quem, sua, minha;
         int pos;
 
-        titulo("PEDRA< PAEL E TESOURA");
+        titulo("PEDRA< PAPEL E TESOURA");
         quem = lerTexto("quem vai jogar");
         pos = buscar(jogadores, quem);
         if (pos == -1) {
@@ -186,15 +222,16 @@ public class fliperama {
         System.out.println("[1] Adivinhe o Numero");
         System.out.println("[2] Cadastrar jogador");
         System.out.println("[3] Listar jogadores");
-        System.out.println("[4] Pedra, PAepl e Tesoura");
+        System.out.println("[4] Pedra, Papel e Tesoura");
         System.out.println("[0] Sair");
         linha();
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         ArrayList<Jogador> jogadores = new ArrayList<Jogador>();
         int opcao;
 
+        carregar(jogadores);
         mostrarMenu();
         opcao = lerNumero("Sua escolha", 0, 4);
         while (opcao != 0) {
@@ -211,6 +248,7 @@ public class fliperama {
             opcao = lerNumero("Sua escolha", 0, 4);
         }
 
+        salvar(jogadores);
         titulo("Ate a proxima!");
     }
 }
