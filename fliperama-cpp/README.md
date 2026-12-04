@@ -15,9 +15,9 @@ g++ -Wall fliperama.cpp -o fliperama
 
 | O que | No fliperama.c (linha) | No fliperama.cpp (linha) |
 |---|---|---|
-| Guardar jogador | strcpy(apelidos[qtd], novo) (l. __) | apelidos.push_back(novo) (l. 73) |
-| Comparar apelidos | strcmp(...) == 0 (l. __) | apelidos[i] == procurado (l. 47) |
-| Cadastrar jogador | int cadastrar(..., int qtd) (l. __) | void cadastrar(vector<string> &apelidos, vector<int> &partidas) (l. 66) |
+| Guardar jogador | strcpy(apelidos[qtd], novo) (l. 81) | apelidos.push_back(novo) (l. 103) |
+| Comparar apelidos | strcmp(...) == 0 (l. 51) | apelidos[i] == procurado (l. 48) |
+| Cadastrar jogador | int cadastrar(..., int qtd) (l. 62) | void cadastrar(vector<string> &apelidos, vector<int> &partidas) (l. 94) |
 
 ## O que o C++ decidiu por mim
 Em C eu precisava controlar o espaço dos jogadores. Em C++, o vector aumenta sozinho quando novos jogadores são cadastrados.
