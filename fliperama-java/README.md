@@ -17,9 +17,9 @@ java fliperama
 
 | O que | No Fliperama.cpp (linha) | No Fliperama.java (linha) |
 |---|---|---|
-| guardar um jogador | `apelidos.push_back(novo)` (nao informado) | `jogadores.add(novo)` (l. 94) |
-| comparar apelidos | `strcmp(...)` ou `==` (nao informado) | `.equals(procurado)` (l. 49) |
-| a funcao que cadastra | `void cadastrar(... &apelidos, ...)` (nao informado) | `static void cadastrar(ArrayList<Jogador> jogadores)` (l. 91) |
+| guardar um jogador | `apelidos.push_back(novo)` (l. 98) | `jogadores.add(novo)` (l. 120) |
+| comparar apelidos | `strcmp(...)` ou `==` (l. 59) | `.equals(procurado)` (l. 49) |
+| a funcao que cadastra | `void cadastrar(... &apelidos, ...)` (l. 87) | `static void cadastrar(ArrayList<Jogador> jogadores)` (l. 108) |
 
 ## O que o Java decidiu por mim
 Em Java, o ArrayList aumenta de tamanho automaticamente quando adicionamos jogadores. Tambem nao precisamos controlar manualmente a memoria dos objetos.

@@ -1,3 +1,4 @@
+
 /*
  * Disciplina: 2026-PCAP
  * Projeto   : MeuApp v5.0 - i fliperama em java (Aula 33)
@@ -72,7 +73,7 @@ public class fliperama {
         return -1;
     }
 
-    static void salvar(ArrayList<Jogador> jogadores)  throws IOException {
+    static void salvar(ArrayList<Jogador> jogadores) throws IOException {
         PrintWriter arquivo = new PrintWriter(ARQUIVO);
         Jogador j;
         int i, qtd = jogadores.size();
@@ -109,12 +110,15 @@ public class fliperama {
 
         titulo("NOVO JOGADOR");
         novo.apelido = lerTexto("Apelido");
+
+        if (buscar(jogadores, novo.apelido) != -1) {
+            System.out.println("Esse apelido ja esta cadastrado!");
+            return;
+        }
+
         novo.partidas = 0;
         jogadores.add(novo);
-        System.out.println("Jogador " + novo.apelido + " cadastrado."); {
-
-}
-
+        System.out.println("Jogador " + novo.apelido + " cadastrado.");
     }
 
     static void listar(ArrayList<Jogador> jogadores) {
@@ -181,7 +185,7 @@ public class fliperama {
              || (a.equals("tesoura") && b.equals("papel"));
     }
 
-    static String lerJogada(){
+    static String lerJogada() {
         String jogada = lerTexto("pedra, papel ou tesoura");
 
         while (!jogada.equals("pedra") && !jogada.equals("papel") && !jogada.equals("tesoura")) {
@@ -217,7 +221,7 @@ public class fliperama {
         jogador = jogadores.get(pos);
         jogador.partidas = jogador.partidas + 1;
     }
-    
+
     static void mostrarMenu() {
         linha();
         System.out.println("  FLIPERAMA DO " + DONO);
