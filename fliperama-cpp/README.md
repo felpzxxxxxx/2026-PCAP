@@ -24,10 +24,13 @@ Em C eu precisava controlar o espaço dos jogadores. Em C++, o vector aumenta so
 
 ## Autoavaliação
 
-| Critério | Conceito que espero | Onde se prova |
-|---|---|---|
-| 1. Estrutura, compilação e Git | Bom | fliperama.cpp |
-| 2. Cadastro: vectors e referência | Bom | Linhas 66 a 80 |
-| 3. Jogo e partidas | Bom | Linhas 103 a 133 |
-| 4. Persistência | Bom | Linhas 53 a 64 e jogadores.csv |
-| 5. Documentação e comparação | Bom | README.md |
+
+1. Espero [B]. Compila sem erros e tem estrutura organizada. O .gitignore e os commits precisam ser conferidos.
+
+2. Espero [B]. O if que verifica se o apelido já existe está na linha 98.
+
+3. Espero [B]. A soma da partida está na linha 150.
+
+4. Espero [B]. A função salvar está na linha 53 e carregar na linha 62. O CSV guarda os jogadores cadastrados.
+
+5. Espero [B]. README com a tabela de 3 linhas.
