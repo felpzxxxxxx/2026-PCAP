@@ -7,5 +7,8 @@ fliperama-c/*
 prog-cpp/*
 !prog-cpp/*.cpp
 !prog-cpp/*.md
-fliperama-cpp/fliperama
+fliperama-cpp/*
+!fliperama-cpp/*.cpp
+!fliperama-cpp/*.md
+!fliperama-cpp/*.csv
 *.class
